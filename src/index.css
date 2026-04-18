@@ -1,0 +1,300 @@
+/* ========================================
+   LexiLens - グローバルCSS v3
+   Paper Texture + Chalkboard デザインシステム
+   ======================================== */
+@import "tailwindcss";
+
+@theme {
+  /* ── ペーパーモード（クリーム紙） ── */
+  --paper-bg:        #f5f0e8;
+  --paper-surface:   #faf7f0;
+  --paper-surface2:  #ede8de;
+  --paper-border:    rgba(120, 100, 70, 0.18);
+  --paper-ink:       #2c2416;
+  --paper-ink2:      #5c4a2a;
+  --paper-ink3:      #9c8060;
+  --paper-grid:      rgba(100, 80, 50, 0.07);
+
+  /* ── チョークボードモード（黒板） ── */
+  --chalk-bg:        #1a2018;
+  --chalk-surface:   #202820;
+  --chalk-surface2:  #283228;
+  --chalk-border:    rgba(180, 200, 160, 0.15);
+  --chalk-ink:       #e8ede0;
+  --chalk-ink2:      #a8b898;
+  --chalk-ink3:      #687858;
+  --chalk-grid:      rgba(150, 180, 120, 0.06);
+
+  /* ── ゴールド（ロゴ・共通アクセント） ── */
+  --color-gold:       #c8820a;
+  --color-gold-light: #f0b030;
+  --color-gold-pale:  #f8d878;
+
+  /* ── アクセントカラー ── */
+  --color-clay:     #c2613a;   /* テラコッタ */
+  --color-sage:     #6b8f5a;   /* セージグリーン */
+  --color-slate:    #4a6080;   /* スレートブルー */
+  --color-dust:     #8a6a50;   /* ダストブラウン */
+  --color-rose:     #b05060;   /* ダスティローズ */
+  --color-chalk:    #e8f0d8;   /* チョーク白 */
+
+  /* キャラクターカラー */
+  --color-maya:  #9b7fd4;
+  --color-leon:  #5a9e6a;
+  --color-pixel: #4a7ab0;
+
+  /* フォント */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-hand:  'Caveat', 'Patrick Hand', cursive;  /* 手書きフォント（fallback） */
+
+  /* アニメーション */
+  --animate-blob:   blob 20s ease-in-out infinite;
+  --animate-float:  float 5s ease-in-out infinite;
+  --animate-stamp:  stamp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --animate-shake:  shake 0.4s ease-in-out;
+  --animate-write:  write 0.5s ease-out;
+}
+
+/* ── キーフレーム ── */
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33%       { transform: translate(40px,-30px) scale(1.1); }
+  66%       { transform: translate(-30px,20px) scale(0.92); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes stamp {
+  0%   { transform: scale(1.4) rotate(-3deg); opacity: 0.5; }
+  60%  { transform: scale(0.93) rotate(1deg); }
+  80%  { transform: scale(1.03) rotate(-0.5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-4px) rotate(-0.5deg); }
+  40%       { transform: translateX(4px) rotate(0.5deg); }
+  60%       { transform: translateX(-3px); }
+  80%       { transform: translateX(3px); }
+}
+@keyframes write {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+@keyframes combo-pop {
+  0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.25) rotate(3deg); }
+  80%  { transform: scale(0.95) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.9; }
+}
+
+/* ── CSS変数の切り替え（data-theme属性で制御） ── */
+:root, [data-theme="paper"] {
+  --bg:        var(--paper-bg);
+  --surface:   var(--paper-surface);
+  --surface2:  var(--paper-surface2);
+  --border-c:  var(--paper-border);
+  --ink:       var(--paper-ink);
+  --ink2:      var(--paper-ink2);
+  --ink3:      var(--paper-ink3);
+  --grid-c:    var(--paper-grid);
+  --noise-url: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] {
+  --bg:       var(--chalk-bg);
+  --surface:  var(--chalk-surface);
+  --surface2: var(--chalk-surface2);
+  --border-c: var(--chalk-border);
+  --ink:      var(--chalk-ink);
+  --ink2:     var(--chalk-ink2);
+  --ink3:     var(--chalk-ink3);
+  --grid-c:   var(--chalk-grid);
+  --noise-url: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* ── グローバルスタイル ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ペーパーテクスチャ背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* ノイズグレイン */
+  background-image: var(--noise-url);
+  background-size: 256px 256px;
+  opacity: 1;
+}
+
+/* グリッド線（手書き風） */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-c) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-c) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -0.5px -0.5px;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-c); border-radius: 99px; }
+
+/* ── ユーティリティ ── */
+
+/* ペーパーカード */
+.paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border-c);
+  /* わずかに歪んだ border-radius（手作り感） */
+  border-radius: 14px 16px 15px 13px / 13px 15px 16px 14px;
+  box-shadow: 2px 3px 0 var(--border-c), 4px 6px 16px rgba(0,0,0,0.06);
+  transition: background 0.4s, border-color 0.4s;
+}
+.paper-card-sm {
+  border-radius: 10px 12px 11px 9px / 9px 11px 12px 10px;
+}
+.paper-card-round {
+  border-radius: 20px 22px 21px 19px / 19px 21px 22px 20px;
+}
+
+/* ガラス（ダークモード用） */
+.glass-chalk {
+  background: rgba(28, 38, 26, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--chalk-border);
+  border-radius: 14px 16px 15px 13px / 13px 15px 16px 14px;
+}
+
+/* スタンプボタン */
+.btn-stamp {
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative;
+  border: none;
+  outline: none;
+}
+.btn-stamp:active {
+  animation: stamp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: scale(0.95);
+}
+
+/* プライマリボタン */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-clay), var(--color-gold), var(--color-clay));
+  background-size: 200% 200%;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px 14px 13px 11px / 11px 13px 14px 12px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 4px 12px rgba(194,97,58,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2), 0 8px 20px rgba(194,97,58,0.35);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.2), 0 2px 8px rgba(194,97,58,0.3);
+}
+
+/* ゴールドボタン */
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light), var(--color-gold));
+  background-size: 200% 200%;
+  color: #2c1a00;
+  font-weight: 800;
+  border-radius: 12px 14px 13px 11px / 11px 13px 14px 12px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 4px 16px rgba(200,130,10,0.4);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-gold:hover { transform: translateY(-2px); }
+.btn-gold:active { transform: translateY(1px); }
+
+/* コンボアニメーション */
+.combo-pop { animation: combo-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+
+/* 線（手書き感のある要素） */
+.hand-underline {
+  position: relative;
+  display: inline-block;
+}
+.hand-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-gold);
+  border-radius: 2px;
+  transform: rotate(-0.5deg);
+}
+
+/* ペーパー入力フィールド */
+.paper-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border-c);
+  border-radius: 0;
+  padding: 8px 4px;
+  font-size: 16px;
+  color: var(--ink);
+  width: 100%;
+  outline: none;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s;
+}
+.paper-input:focus {
+  border-bottom-color: var(--color-gold);
+}
+.paper-input::placeholder { color: var(--ink3); }
+
+/* Safe area */
+.safe-top    { padding-top:    env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
+
+/* スクロールバー非表示 */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* テーマトランジション */
+* { transition-property: background-color, border-color, color;
+    transition-duration: 0.3s; transition-timing-function: ease; }
+/* ただしアニメーション中の要素はトランジション除外 */
+.no-transition, .no-transition * { transition: none !important; }
